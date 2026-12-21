@@ -1,0 +1,55 @@
+---
+import type { Proyecto } from '../data/proyectos';
+import { factoriaUrl } from '../data/proyectos';
+import { ruta } from '../lib/rutas';
+
+interface Props {
+  proyecto: Proyecto;
+}
+
+const { proyecto } = Astro.props;
+const iniciales = proyecto.titulo
+  .split(/\s+/)
+  .filter((p) => p.length > 2)
+  .slice(0, 2)
+  .map((p) => p[0]?.toUpperCase() ?? '')
+  .join('');
+---
+
+<article class="proy">
+  <div class={`proy__media ${proyecto.imagen ? '' : 'proy__media--vacia'}`}>
+    {
+      proyecto.imagen ? (
+        <img
+          src={ruta(proyecto.imagen)}
+          alt=""
+          loading="lazy"
+          width="680"
+          height="382"
+        />
+      ) : (
+        <span aria-hidden="true">{iniciales}</span>
+      )
+    }
+    <span class="proy__estado">
+      <span class={`chip ${proyecto.estado === 'desarrollo' ? 'chip--cian' : 'chip--ambar'}`}>
+        {proyecto.estado === 'desarrollo' ? 'En desarrollo' : 'Proyecto destacado'}
+      </span>
+    </span>
+  </div>
+
+  <div class="proy__cuerpo">
+    <h3 class="proy__titulo">{proyecto.titulo}</h3>
+    <p class="proy__resumen">{proyecto.resumen}</p>
+    <div class="proy__pie">
+      {
+        proyecto.tecnologias.slice(0, 3).map((t) => (
+          <span class="chip">{t}</span>
+        ))
+      }
+      <a class="proy__enlace" href={`${factoriaUrl}/proyectos/${proyecto.slug}/`} target="_blank" rel="noopener">
+        Ver ficha ↗
+      </a>
+    </div>
+  </div>
+</article>

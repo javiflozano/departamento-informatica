@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ruta } from '../../lib/rutas';
+import { smr, dam } from '../../data/modulos';
+---
+
+<BaseLayout
+  title="Los ciclos"
+  description="Los dos ciclos de Formación Profesional de Informática del IES San Alberto Magno: Grado Medio de Sistemas Microinformáticos y Redes y Grado Superior de Desarrollo de Aplicaciones Multiplataforma. Módulos, horas y formación en empresa."
+>
+  <section class="ciclo-hero">
+    <div class="contenedor">
+      <p class="antetitulo">Oferta formativa</p>
+      <h1>Dos ciclos para <span class="grad">programar tu futuro</span></h1>
+      <p class="entradilla">
+        En el IES San Alberto Magno impartimos los dos ciclos de la familia de
+        Informática y Comunicaciones. Elige el que mejor encaje contigo.
+      </p>
+    </div>
+  </section>
+
+  <section class="estrecha">
+    <div class="contenedor">
+      <div class="ciclos-grid">
+        <a class="ciclo-card" href={ruta('/ciclos/smr/')} data-reveal="left">
+          <span class="ciclo-card__nivel">Grado Medio · 2 cursos</span>
+          <h3>Sistemas Microinformáticos y Redes</h3>
+          <span class="ciclo-card__siglas">SMR · IFC201 · Técnico en Sistemas Microinformáticos y Redes</span>
+          <p>
+            Monta, repara e instala: equipos, sistemas operativos, redes y
+            servicios. El oficio de la informática desde la base.
+          </p>
+          <ul class="ciclo-card__lista">
+            <li>{smr.length} módulos · 2.000 h totales</li>
+            <li>Prácticas reales en el centro</li>
+            <li>500 h de FEOE en empresa, incluidas en las 2.000 h</li>
+          </ul>
+          <span class="ciclo-card__pie">Ver módulos y salidas de SMR →</span>
+        </a>
+
+        <a class="ciclo-card ciclo-card--dam" href={ruta('/ciclos/dam/')} data-reveal="right">
+          <span class="ciclo-card__nivel">Grado Superior · 2 cursos</span>
+          <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
+          <span class="ciclo-card__siglas">DAM · IFC302 · Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</span>
+          <p>
+            El siguiente nivel: aplicaciones móviles, de escritorio y web.
+            Programación, datos, interfaces y proyectos reales.
+          </p>
+          <ul class="ciclo-card__lista">
+            <li>{dam.length} módulos · 2.000 h totales</li>
+            <li>Apps reales: VioGen (Premio Menina 2025), Iglesias del Serrablo…</li>
+            <li>500 h de FEOE en empresa, incluidas en las 2.000 h</li>
+          </ul>
+          <span class="ciclo-card__pie">Ver módulos y salidas de DAM →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Lo que comparten</p>
+          <h2>Formación Profesional <span class="grad">dual</span>, de verdad</h2>
+        </div>
+      </div>
+
+      <div class="cifras" data-reveal>
+        <div class="cifra"><strong data-contador="2000" data-sufijo=" h">0</strong><span>de formación total (FEOE incluida)</span></div>
+        <div class="cifra"><strong data-contador="500" data-sufijo=" h">0</strong><span>de FEOE en empresa, incluidas en las 2.000 h</span></div>
+        <div class="cifra"><strong data-contador="2">0</strong><span>cursos por ciclo</span></div>
+        <div class="cifra"><strong data-contador="2016" data-prefijo="desde ">0</strong><span>formando informáticos</span></div>
+      </div>
+
+      <div class="rejilla rejilla--3 mt-3">
+        <article class="card" data-reveal>
+          <h3>FEOE · 500 horas en empresa</h3>
+          <p>
+            La <strong>Formación en Empresa u Organismo Equiparado</strong> es de
+            500 horas, incluidas dentro de las 2.000 h del ciclo (el 25 % del
+            total). Se tutoriza desde el centro y se evalúa junto con la empresa.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 100ms">
+          <h3>Título oficial</h3>
+          <p>
+            Al terminar obtienes un título de Formación Profesional oficial:
+            Técnico (Grado Medio) o Técnico Superior (Grado Superior). Te abre
+            las puertas del empleo y de la universidad.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 200ms">
+          <h3>Aprender haciendo</h3>
+          <p>
+            Prácticas reales en el propio centro —equipos, redes, aplicaciones—
+            y proyectos con clientes de la comarca. La teoría se aprende
+            construyendo.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <p class="antetitulo">¿Cuál elijo?</p>
+        <h2>Empieza por donde estés</h2>
+        <p class="entradilla">
+          Si acabas de terminar la ESO (o vienes de FP Básica), tu camino natural
+          es el Grado Medio. Si tienes Bachillerato, un Técnico de Grado Medio o
+          un título universitario, puedes acceder directamente al Grado Superior.
+        </p>
+        <p>
+          También existen pruebas de acceso para quien no cumpla esos requisitos.
+          Lo explicamos paso a paso en <a href={ruta('/como-acceder/')}>Cómo acceder</a>.
+        </p>
+        <p class="acciones">
+          <a class="btn btn--ambar" href={ruta('/como-acceder/')}>Cómo acceder</a>
+          <a class="btn btn--fantasma" href={ruta('/salidas/')}>Salidas profesionales</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

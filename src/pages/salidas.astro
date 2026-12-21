@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoLite from '../components/VideoLite.astro';
+import { empresas } from '../data/empresas';
+import { ruta } from '../lib/rutas';
+
+const salidasDam = [
+  'Desarrollador/a de aplicaciones multiplataforma (móvil, escritorio y web)',
+  'Programador/a y analista-programador/a',
+  'Desarrollador/a de aplicaciones Android (Kotlin, Jetpack Compose)',
+  'Técnico/a de integración de sistemas y servicios en la nube',
+  'Consultor/a tecnológico/a y soporte de aplicaciones',
+  'Desarrollador/a de videojuegos y aplicaciones multimedia',
+];
+
+const salidasSmr = [
+  'Técnico/a de sistemas microinformáticos',
+  'Instalador/a y reparador/a de equipos y redes locales',
+  'Operador/a de redes y servicios de comunicaciones',
+  'Técnico/a de soporte y atención al usuario (help desk)',
+  'Comercial de productos y servicios TIC',
+  'Administrador/a de sistemas en pequeñas empresas',
+];
+
+const continuidad = [
+  { titulo: 'Universidad', texto: 'Ingeniería Informática, Ingeniería del Software, Ciencia e Ingeniería de Datos, Ingeniería de Telecomunicaciones, Matemáticas… Muchos grados permiten convalidar créditos.' },
+  { titulo: 'Máster de FP', texto: 'Ciberseguridad en entornos TI, Inteligencia Artificial y Big Data, Desarrollo de Videojuegos y Realidad Virtual, Robótica Colaborativa…' },
+  { titulo: 'Desde SMR', texto: 'Puedes pasar directamente a DAM u otros Grados Superiores de la familia: DAW, ASIR… Y convalidar módulos.' },
+];
+---
+
+<BaseLayout
+  title="Salidas profesionales y continuidad"
+  description="Salidas profesionales de SMR y DAM, continuidad de estudios, inteligencia artificial y las empresas y entidades que colaboran con el Departamento de Informática del IES San Alberto Magno."
+>
+  <section class="ciclo-hero">
+    <div class="contenedor">
+      <p class="antetitulo">Después del ciclo</p>
+      <h1>Un oficio con <span class="grad">futuro</span> y muchas puertas abiertas</h1>
+      <p class="entradilla">
+        Informática no es solo una profesión: es una forma de mirar el mundo.
+        Aquí tienes las salidas, la continuidad de estudios, la inteligencia
+        artificial y las empresas con las que trabajamos.
+      </p>
+      <div class="acciones mt-2">
+        <a class="btn btn--ambar" href="#empresas">Empresas colaboradoras</a>
+        <a class="btn btn--fantasma" href="#ia">Inteligencia artificial</a>
+        <a class="btn btn--gris" href="#video">100 motivos para estudiar informática</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="estrecha">
+    <div class="contenedor">
+      <div class="cifras" data-reveal>
+        <div class="cifra"><strong data-contador="0" data-sufijo=" %">0</strong><span>paro · según el roll-up del departamento</span></div>
+        <div class="cifra"><strong>+ proyección</strong><span>sector en crecimiento</span></div>
+        <div class="cifra"><strong>mayor remuneración</strong><span>que la media de FP</span></div>
+      </div>
+      <p class="aviso mt-2">
+        <span>Los datos «0 % paro», «+ proyección» y «mayor remuneración» son los que aparecen en el roll-up del departamento.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1.5rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Salidas profesionales</p>
+          <h2>¿En qué vas a <span class="grad">trabajar</span>?</h2>
+        </div>
+      </div>
+
+      <div class="rejilla rejilla--2">
+        <article class="card" data-reveal="left">
+          <p class="antetitulo antetitulo--cyan">Grado Superior · DAM</p>
+          <h3>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</h3>
+          <ul class="lista-check">
+            {salidasDam.map((s) => <li>{s}</li>)}
+          </ul>
+        </article>
+        <article class="card" data-reveal="right">
+          <p class="antetitulo">Grado Medio · SMR</p>
+          <h3>Técnico en Sistemas Microinformáticos y Redes</h3>
+          <ul class="lista-check">
+            {salidasSmr.map((s) => <li>{s}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Continuidad de estudios</p>
+          <h2>Nunca se deja de <span class="grad">aprender</span></h2>
+        </div>
+      </div>
+      <div class="rejilla rejilla--3">
+        {continuidad.map((c, i) => (
+          <article class="card" data-reveal style={`--d: ${i * 100}ms`}>
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="ia" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <p class="antetitulo antetitulo--cyan">Inteligencia artificial</p>
+        <h2>La IA no sustituye al que programa:<span class="grad"> le da superpoderes</span></h2>
+        <p class="entradilla">
+          La inteligencia artificial está cambiando la forma de trabajar en
+          cualquier sector. En el nuestro ya es una herramienta más: asistentes
+          que sugieren código, documentos que se generan solos, sistemas que
+          aprenden de los datos.
+        </p>
+        <p>
+          En el ciclo la usamos como lo que es: una herramienta que hay que
+          entender para usar bien. Aprenderás a preguntar con criterio, a revisar
+          lo que te devuelve un modelo, a integrarlo en tus aplicaciones y a
+          pensar los límites éticos y de privacidad.
+        </p>
+        <div class="rejilla rejilla--3 mt-3">
+          <div class="card"><h3>En el aula</h3><p>Copilotos de código, generación de documentación y de pruebas, automatización de tareas repetitivas.</p></div>
+          <div class="card"><h3>En tus apps</h3><p>Chatbots, visión por computador, recomendadores, análisis de datos: la IA como parte de la solución.</p></div>
+          <div class="card"><h3>Con criterio</h3><p>Ética, privacidad, licencias y verificación. La IA ayuda; el responsable último del código eres tú.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="video" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Mira esto</p>
+          <h2>100 motivos para estudiar <span class="grad">informática</span></h2>
+        </div>
+        <p class="entradilla">Un vídeo de Dot CSV que recomendamos a quien todavía duda.</p>
+      </div>
+      <ul class="videos__rejilla" data-reveal>
+        <VideoLite
+          id="CTazANzywSA"
+          titulo="100 MOTIVOS por los que estudiar INFORMATICA | Dot CSV"
+          descripcion="Vídeo de Dot CSV (YouTube)."
+        />
+        <VideoLite
+          id="ROF5yxHNzWw"
+          titulo="IES San Alberto Magno - Nuevo ciclo SMR"
+          descripcion="Presentación del ciclo de Grado Medio."
+        />
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="empresas" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Empresas y entidades</p>
+          <h2>Con quién <span class="grad">colaboramos</span></h2>
+        </div>
+        <p class="entradilla">
+          Entidades de la zona y empresas tecnológicas con las que el
+          departamento mantiene relación: Formación en Empresa, proyectos,
+          charlas y visitas.
+        </p>
+      </div>
+
+      <ul class="socios-grid" style="list-style: none; padding: 0; margin: 0">
+        {
+          empresas.map((empresa, i) => (
+            <li style={`list-style: none; --d: ${Math.min(i, 5) * 70}ms`} data-reveal>
+              <a class={`socio socio--${empresa.fondo ?? 'claro'}`} href={empresa.url} target="_blank" rel="noopener">
+                <span class="socio__logo">
+                  {empresa.logo ? (
+                    <img src={ruta(empresa.logo)} alt={`Logo de ${empresa.nombre}`} loading="lazy" width="200" height="60" />
+                  ) : (
+                    <span class="socio__monograma">{empresa.monograma}</span>
+                  )}
+                </span>
+                <span class="socio__nombre">{empresa.nombre}</span>
+                <span class="socio__desc">{empresa.descripcion}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="aviso mt-3">
+        <span>También colaboramos con otros ayuntamientos de la comarca y con entidades locales. Si quieres proponernos una colaboración o acoger alumnado en FEOE, escríbenos.</span>
+      </p>
+      <p class="acciones mt-2">
+        <a class="btn btn--ambar" href={`mailto:informatica@iessanalberto.com?subject=${encodeURIComponent('Colaboración con el Departamento de Informática')}`}>Proponer una colaboración</a>
+        <a class="btn btn--fantasma" href={ruta('/como-acceder/')}>Cómo acceder</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

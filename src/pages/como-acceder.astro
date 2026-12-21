@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ruta } from '../lib/rutas';
+---
+
+<BaseLayout
+  title="Cómo acceder"
+  description="Requisitos de acceso a los ciclos de Grado Medio y Grado Superior de Informática del IES San Alberto Magno, plazos de admisión y contacto del departamento."
+>
+  <section class="ciclo-hero">
+    <div class="contenedor">
+      <p class="antetitulo">Admisión</p>
+      <h1>Cómo acceder a los <span class="grad">ciclos</span></h1>
+      <p class="entradilla">
+        ¿Quieres estudiar Informática con nosotros? Estos son los requisitos y
+        los pasos. Si tienes cualquier duda, escríbenos a
+        <a href="mailto:informatica@iessanalberto.com">informatica@iessanalberto.com</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="estrecha">
+    <div class="contenedor">
+      <div class="rejilla rejilla--2">
+        <article class="card" data-reveal="left">
+          <p class="antetitulo">Grado Medio</p>
+          <h2>SMR</h2>
+          <p>Sistemas Microinformáticos y Redes · IFC201</p>
+          <p><strong>Puedes acceder si cumples uno de estos requisitos:</strong></p>
+          <ul class="lista-check">
+            <li>Título de <strong>Graduado/a en ESO</strong>.</li>
+            <li>Título de <strong>Técnico Básico</strong> o de Técnico.</li>
+            <li>
+              Tener <strong>17 años</strong> cumplidos en el año de la prueba y
+              haber superado:
+              <ul>
+                <li>la prueba de acceso a ciclos formativos de Grado Medio,</li>
+                <li>el curso de formación específico para el acceso a Grado Medio, o</li>
+                <li>la prueba de acceso a la Universidad para mayores de 25 años.</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card" data-reveal="right">
+          <p class="antetitulo antetitulo--cyan">Grado Superior</p>
+          <h2>DAM</h2>
+          <p>Desarrollo de Aplicaciones Multiplataforma · IFC302</p>
+          <p><strong>Puedes acceder si cumples uno de estos requisitos:</strong></p>
+          <ul class="lista-check">
+            <li>Título de <strong>Bachiller</strong>.</li>
+            <li>Título de <strong>Técnico de Grado Medio</strong> de FP o de Técnico de Artes Plásticas y Diseño.</li>
+            <li>Título de <strong>Técnico Superior</strong> de FP o de Grado universitario.</li>
+            <li>
+              Tener <strong>19 años</strong> cumplidos en el año de la prueba (o
+              18 con título de Técnico) y haber superado:
+              <ul>
+                <li>la prueba de acceso a ciclos de Grado Superior con la opción específica relacionada con el ciclo que quieres cursar,</li>
+                <li>el curso de formación específico preparatorio, o</li>
+                <li>la prueba de acceso a la Universidad para mayores de 25 años.</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="aviso mt-3">
+        <span>Requisitos de acceso recogidos en el trámite de escolarización de Formación Profesional del Gobierno de Aragón. La normativa puede cambiar cada curso: comprueba la convocatoria vigente en <a href="https://educa.aragon.es/" target="_blank" rel="noopener">educa.aragon.es</a>.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Plazos</p>
+          <h2>¿Cuándo <span class="grad">pedir plaza</span>?</h2>
+        </div>
+      </div>
+
+      <div class="card" data-reveal>
+        <p class="entradilla">
+          Las fechas de solicitud y de matrícula las publica cada curso el
+          Gobierno de Aragón. <strong>Las del próximo curso todavía no están
+          publicadas</strong>: las concretaremos cuando salgan y las encontrarás
+          en la web oficial.
+        </p>
+        <p>
+          En los últimos cursos, el plazo de solicitud de plaza en centros
+          públicos se ha abierto en torno al final del curso escolar, en
+          junio-julio, y la matrícula se ha hecho a continuación. Son fechas
+          aproximadas: no te guíes por ellas, mira siempre la convocatoria
+          oficial.
+        </p>
+        <p>
+          <a class="btn btn--ambar" href="https://educa.aragon.es/" target="_blank" rel="noopener">
+            Consulta las fechas en educa.aragon.es ↗
+          </a>
+        </p>
+        <p style="margin-top: 1rem; color: var(--muted); font-size: 0.9rem">
+          Busca en esa web «admisión Formación Profesional» o «escolarización
+          Formación Profesional» para encontrar el trámite y las fechas del curso
+          que te interese.
+        </p>
+      </div>
+
+      <div class="pasos mt-3">
+        <article class="paso" data-reveal>
+          <h3>Mira las fechas</h3>
+          <p>Entra en educa.aragon.es y localiza la convocatoria de admisión de FP del curso que te interese.</p>
+        </article>
+        <article class="paso" data-reveal style="--d: 110ms">
+          <h3>Reúne tu requisito de acceso</h3>
+          <p>Título, curso específico o prueba de acceso. Si no tienes ninguno, infórmate de las pruebas de acceso.</p>
+        </article>
+        <article class="paso" data-reveal style="--d: 220ms">
+          <h3>Solicita plaza y matrícula</h3>
+          <p>Presenta la solicitud en el plazo oficial y, si te admiten, formaliza la matrícula.</p>
+        </article>
+        <article class="paso" data-reveal style="--d: 330ms">
+          <h3>¿Dudas? Escríbenos</h3>
+          <p>El departamento te orienta antes de que elijas. Mándanos un correo o usa el <a href={ruta('/contacto/')}>formulario</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <p class="antetitulo">Contacto</p>
+        <h2>Pregúntanos sin compromiso</h2>
+        <p class="entradilla">
+          <a href="mailto:informatica@iessanalberto.com">informatica@iessanalberto.com</a><br />
+          Teléfono del centro: <a href="tel:+34974480179">974 480 179</a><br />
+          Paseo La Corona, 2 · 22600 Sabiñánigo (Huesca)
+        </p>
+        <div class="acciones">
+          <a class="btn btn--ambar" href={ruta('/contacto/')}>Abrir el formulario de contacto</a>
+          <a class="btn btn--fantasma" href={ruta('/ciclos/')}>Volver a los ciclos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

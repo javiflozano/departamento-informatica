@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProyectoCard from '../components/ProyectoCard.astro';
+import VideoLite from '../components/VideoLite.astro';
+import { proyectos, factoriaUrl } from '../data/proyectos';
+import { empresas } from '../data/empresas';
+import { ruta } from '../lib/rutas';
+
+const palabras = [
+  'Programa',
+  'Repara',
+  'Instala',
+  'Conecta',
+  'Crea apps',
+  'Diseña videojuegos',
+  'Monta redes',
+  'Administra servidores',
+  'Domótica',
+  'Robótica',
+  'Cloud',
+  'IA',
+  'Modding',
+  'Overclocking',
+  'Móviles',
+  'Webs',
+  'Hardware',
+  'Sistemas',
+];
+
+const destacados = proyectos.filter((p) => p.estado === 'destacado');
+---
+
+<BaseLayout
+  title="Informática · IES San Alberto Magno · Sabiñánigo"
+  description="Ciclos de FP de Informática del IES San Alberto Magno de Sabiñánigo: Grado Medio de Sistemas Microinformáticos y Redes y Grado Superior de Desarrollo de Aplicaciones Multiplataforma. ¿Cuál es tu superpoder?"
+>
+  <section class="hero">
+    <img class="hero__fondo" src={ruta('/images/fondo-codigo.jpg')} alt="" width="2000" height="1500" />
+    <span class="orbe orbe--ambar" aria-hidden="true"></span>
+    <span class="orbe orbe--cian" aria-hidden="true"></span>
+
+    <div class="contenedor hero__grid">
+      <div>
+        <p class="antetitulo">Formación Profesional de Informática · Sabiñánigo</p>
+        <h1 class="hero__mayus">
+          ¿Cuál es tu<br /><span class="grad">superpoder?</span>
+        </h1>
+        <p class="hero__rotativa">
+          Aprende a <span class="hero__palabra" id="palabra-rotativa" aria-live="polite">Programa</span>
+        </p>
+        <p class="hero__sub">
+          Dos ciclos, un aula llena de ordenadores y proyectos de verdad. En el
+          <span class="hero__substrong">IES San Alberto Magno</span> te enseñamos a
+          programar, montar, conectar y crear. Tú pones las ganas.
+        </p>
+
+        <div class="acciones">
+          <a class="btn btn--ambar" href={ruta('/ciclos/dam/')}>Descubre el Grado Superior · DAM</a>
+          <a class="btn btn--fantasma" href={ruta('/ciclos/smr/')}>Grado Medio · SMR</a>
+          <a class="btn btn--gris" href={ruta('/como-acceder/')}>Cómo acceder</a>
+        </div>
+
+        <div class="hero__datos">
+          <div class="dato-hero">
+            <strong data-contador="2">2</strong>
+            <span>ciclos de Formación Profesional</span>
+          </div>
+          <div class="dato-hero">
+            <strong><span data-contador="2000">2000</span> h</strong>
+            <span>de formación total · 500 h en empresa incluidas</span>
+          </div>
+          <div class="dato-hero">
+            <strong data-contador="9">9</strong>
+            <span>proyectos reales en la Factoría</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal" data-tilt>
+        <div class="terminal__barra">
+          <span class="terminal__punto"></span>
+          <span class="terminal__punto"></span>
+          <span class="terminal__punto"></span>
+          <span class="terminal__titulo">~/informatica/superpoder.sh</span>
+        </div>
+        <div class="terminal__cuerpo" aria-hidden="true">
+          <span class="terminal__linea"><span class="t-c">$</span> whoami</span>
+          <span class="terminal__linea t-s">alumno@ies-san-alberto</span>
+          <span class="terminal__linea"><span class="t-c">$</span> cat perfil.txt</span>
+          <span class="terminal__linea">→ <span class="t-k">curiosidad</span>: high</span>
+          <span class="terminal__linea">→ <span class="t-k">ganas de construir</span>: pushing</span>
+          <span class="terminal__linea"><span class="t-c">$</span> elegir --ciclo</span>
+          <span class="terminal__linea t-g">[1] SMR — Grado Medio</span>
+          <span class="terminal__linea t-g">[2] DAM — Grado Superior</span>
+          <span class="terminal__linea">
+            <span class="t-c">$</span> ./tu-futuro<span class="terminal__cursor"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquesina" aria-hidden="true">
+    <div class="marquesina__pista">
+      <div class="marquesina__grupo">
+        {palabras.map((p) => <span class="palabra-super">{p}</span>)}
+      </div>
+      <div class="marquesina__grupo">
+        {palabras.map((p) => <span class="palabra-super">{p}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <section class="seccion" id="ciclos">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Dos caminos, un mismo taller</p>
+          <h2>Elige tu <span class="grad">ciclo</span></h2>
+        </div>
+        <p class="entradilla">Los dos se pueden estudiar en nuestro centro, en Sabiñánigo.</p>
+      </div>
+
+      <div class="ciclos-grid">
+        <a class="ciclo-card" href={ruta('/ciclos/smr/')} data-reveal="left">
+          <span class="ciclo-card__nivel">Grado Medio · 2 cursos</span>
+          <h3>Sistemas Microinformáticos y Redes</h3>
+          <span class="ciclo-card__siglas">SMR · IFC201</span>
+          <p>
+            El oficio de la informática: montas y reparas equipos, instalas
+            sistemas, cableas y administras la red de un aula o una empresa.
+            Con 2.000 horas de formación, 500 de ellas en empresa.
+          </p>
+          <ul class="ciclo-card__lista">
+            <li>Montaje y reparación de equipos y redes</li>
+            <li>Sistemas operativos, servidores y seguridad</li>
+            <li>Aplicaciones web y servicios en red</li>
+          </ul>
+          <span class="ciclo-card__pie">Ver el ciclo SMR →</span>
+        </a>
+
+        <a class="ciclo-card ciclo-card--dam" href={ruta('/ciclos/dam/')} data-reveal="right">
+          <span class="ciclo-card__nivel">Grado Superior · 2 cursos</span>
+          <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
+          <span class="ciclo-card__siglas">DAM · IFC302</span>
+          <p>
+            El siguiente nivel: programa aplicaciones de móvil, de escritorio y
+            web, guarda datos, diseña interfaces y trabaja en equipo como en una
+            empresa de verdad. Con Bachillerato o un Técnico, el salto es directo.
+          </p>
+          <ul class="ciclo-card__lista">
+            <li>Java, Kotlin, Jetpack Compose, bases de datos y servicios</li>
+            <li>Apps Android reales: VioGen, English Verbs, Iglesias del Serrablo…</li>
+            <li>2.000 h de formación · 500 h en empresa incluidas</li>
+          </ul>
+          <span class="ciclo-card__pie">Ver el ciclo DAM →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Aprender haciendo</p>
+          <h2>Aquí las cosas se <span class="grad">tocan</span></h2>
+        </div>
+        <p class="entradilla">En nuestro centro, las prácticas son encargos de verdad.</p>
+      </div>
+
+      <div class="pasos">
+        <article class="paso" data-reveal style="--d: 0ms">
+          <h3>Montamos lo que usas a diario</h3>
+          <p>
+            Hemos montado las aulas de ordenadores, el cableado de la biblioteca y
+            la red del taller. Los equipos que ves funcionando pasaron por manos
+            de alumnado y profesorado.
+          </p>
+        </article>
+        <article class="paso" data-reveal style="--d: 120ms">
+          <h3>Y lo arreglamos</h3>
+          <p>
+            Diagnóstico de averías, instalaciones de sistemas operativos, copias de
+            seguridad, mantenimiento de los equipos del centro. Como en una
+            empresa, pero sin salir del instituto.
+          </p>
+        </article>
+        <article class="paso" data-reveal style="--d: 240ms">
+          <h3>Y luego, a la empresa</h3>
+          <p>
+            La Formación en Empresa u Organismo Equiparado (FEOE) son <strong>500 horas</strong>
+            en empresas y entidades del territorio. Están incluidas en las 2.000 h
+            del ciclo y tutorizadas desde el centro.
+          </p>
+        </article>
+      </div>
+
+      <div class="cifras mt-3" data-reveal>
+        <div class="cifra"><strong data-contador="2000" data-sufijo=" h">0</strong><span>de formación total (FEOE incluida)</span></div>
+        <div class="cifra"><strong data-contador="500" data-sufijo=" h">0</strong><span>de FEOE en empresa, incluidas en las 2.000 h</span></div>
+        <div class="cifra"><strong data-contador="15">0</strong><span>módulos por ciclo</span></div>
+        <div class="cifra"><strong data-contador="0" data-prefijo="" data-sufijo=" %">0</strong><span>paro · según el roll-up del departamento</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--factor" aria-labelledby="titulo-factoria">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Factoría de Proyectos</p>
+          <h2 id="titulo-factoria">Lo que sale del <span class="grad">taller</span></h2>
+        </div>
+        <a class="btn btn--fantasma" href={ruta('/factoria/')}>Ver todos los proyectos (9)</a>
+      </div>
+
+      <p class="entradilla" data-reveal>
+        Apps premiadas, juegos, patrimonio y un tren convertido en aula. El
+        alumnado trabaja con encargos reales y los publicamos con nombre y
+        apellidos.
+      </p>
+
+      <div class="carrusel" data-carrusel>
+        <div class="carrusel__botones">
+          <button class="carrusel__boton" type="button" data-dir="-1" aria-label="Proyectos anteriores">‹</button>
+          <button class="carrusel__boton" type="button" data-dir="1" aria-label="Proyectos siguientes">›</button>
+        </div>
+        <div class="carrusel__pista" tabindex="0">
+          {
+            destacados.map((proyecto) => (
+              <ProyectoCard proyecto={proyecto} />
+            ))
+          }
+        </div>
+      </div>
+
+      <p style="margin-top: 1.5rem" data-reveal>
+        <a class="btn btn--ambar" href={factoriaUrl} target="_blank" rel="noopener">
+          Visitar la web de la Factoría ↗
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Salidas y continuidad</p>
+          <h2>¿Y después de <span class="grad">estudiar</span>?</h2>
+        </div>
+        <a class="btn btn--fantasma" href={ruta('/salidas/')}>Salidas, IA y empresas</a>
+      </div>
+
+      <div class="rejilla rejilla--3">
+        <article class="card" data-reveal data-tilt>
+          <h3>Trabajo</h3>
+          <p>
+            Programación, desarrollo de aplicaciones móviles, sysadmin, redes,
+            soporte IT, consultoría… En un sector que no para de pedir gente.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 110ms" data-tilt>
+          <h3>Seguir estudiando</h3>
+          <p>
+            Desde SMR puedes saltar a DAM; desde DAM, a la universidad o a un
+            máster de FP: ciberseguridad, IA y Big Data, videojuegos…
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 220ms" data-tilt>
+          <h3>Inteligencia artificial</h3>
+          <p>
+            La IA está cambiando cómo se programa. En el ciclo la usamos como
+            herramienta: copilotos, automatización y aplicaciones con IA.
+          </p>
+        </article>
+      </div>
+
+      <h3 class="mt-3" data-reveal>Empresas y entidades que colaboran con nosotros</h3>
+      <ul class="socios-grid" style="margin-top: 1.2rem">
+        {
+          empresas.slice(0, 4).map((empresa) => (
+            <li style="list-style: none">
+              <a class="socio socio--{empresa.fondo ?? 'claro'}" href={empresa.url} target="_blank" rel="noopener">
+                <span class="socio__logo">
+                  {empresa.logo ? <img src={ruta(empresa.logo)} alt={`Logo de ${empresa.nombre}`} loading="lazy" /> : <span class="socio__monograma">{empresa.monograma}</span>}
+                </span>
+                <span class="socio__nombre">{empresa.nombre}</span>
+                <span class="socio__desc">{empresa.descripcion}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p style="margin-top: 1.2rem" data-reveal>
+        <a href={ruta('/salidas/')}>Ver todas las empresas y las salidas →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="card" style="padding: clamp(1.5rem, 1rem + 3vw, 3rem)" data-reveal>
+        <p class="antetitulo">El siguiente paso</p>
+        <h2>¿Te vienes a la familia de la Informática?</h2>
+        <p class="entradilla">
+          Escríbenos si tienes dudas sobre los ciclos, la matrícula o las salidas.
+          Te responde el departamento.
+        </p>
+        <div class="acciones">
+          <a class="btn btn--ambar" href={`mailto:informatica@iessanalberto.com`}>informatica@iessanalberto.com</a>
+          <a class="btn btn--fantasma" href={ruta('/como-acceder/')}>Cómo acceder paso a paso</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Palabra que va cambiando en la portada
+    const palabraEl = document.getElementById('palabra-rotativa');
+    if (palabraEl) {
+      const palabras = [
+        'Programa', 'Repara', 'Instala', 'Conecta', 'Crea apps', 'Diseña videojuegos',
+        'Monta redes', 'Administra servidores', 'Domótica', 'Robótica', 'Cloud', 'IA',
+        'Modding', 'Overclocking', 'Móviles', 'Webs', 'Hardware', 'Sistemas',
+      ];
+      let i = 0;
+      palabraEl.style.transition = 'opacity .18s ease, transform .18s ease';
+      palabraEl.style.display = 'inline-block';
+      const cambia = () => {
+        i = (i + 1) % palabras.length;
+        palabraEl.style.opacity = '0';
+        palabraEl.style.transform = 'translateY(8px)';
+        setTimeout(() => {
+          palabraEl.textContent = palabras[i];
+          palabraEl.style.opacity = '1';
+          palabraEl.style.transform = 'none';
+        }, 180);
+      };
+      setInterval(cambia, 2400);
+    }
+
+    // Carrusel horizontal
+    document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((raiz) => {
+      const pista = raiz.querySelector<HTMLElement>('.carrusel__pista');
+      if (!pista) return;
+      raiz.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((boton) => {
+        boton.addEventListener('click', () => {
+          const dir = Number(boton.dataset.dir ?? 1);
+          pista.scrollBy({ left: dir * Math.max(280, pista.clientWidth * 0.8), behavior: 'smooth' });
+        });
+      });
+    });
+  </script>
+</BaseLayout>

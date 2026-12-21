@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProyectoCard from '../components/ProyectoCard.astro';
+import { proyectos, factoriaUrl } from '../data/proyectos';
+import { ruta } from '../lib/rutas';
+
+const destacados = proyectos.filter((p) => p.estado === 'destacado');
+const enDesarrollo = proyectos.filter((p) => p.estado === 'desarrollo');
+---
+
+<BaseLayout
+  title="Factoría de Proyectos"
+  description="La Factoría de Proyectos del Departamento de Informática del IES San Alberto Magno: apps premiadas, patrimonio, juegos y proyectos en desarrollo hechos por alumnado con encargos reales."
+>
+  <section class="ciclo-hero">
+    <div class="contenedor">
+      <p class="antetitulo">Factoría de Proyectos</p>
+      <h1>Las ideas del aula, convertidas en <span class="grad">proyectos reales</span></h1>
+      <p class="entradilla">
+        La Factoría de Proyectos es la forma en la que enseñamos programación en
+        el IES San Alberto Magno: con encargos de verdad, con usuarios que
+        esperan algo y con una entrega pública al final del curso.
+      </p>
+      <div class="acciones mt-2">
+        <a class="btn btn--ambar" href={factoriaUrl} target="_blank" rel="noopener">
+          Visitar la web de la Factoría ↗
+        </a>
+        <a class="btn btn--fantasma" href={ruta('/ciclos/dam/')}>Dónde se hace: DAM</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="estrecha">
+    <div class="contenedor">
+      <div class="lectura" data-reveal>
+        <h2>Qué es y cómo funciona</h2>
+        <p>
+          Cada curso, el alumnado de los ciclos de Informática se enfrenta a
+          encargos que vienen de fuera del aula: una administración que necesita
+          una app, una asociación que quiere dar a conocer su patrimonio, una
+          entidad social que busca acompañar mejor a las personas a las que
+          atiende. El resultado se publica aquí, con el nombre del proyecto.
+        </p>
+        <p>
+          No todos ganan premios, y no pasa nada. Lo que buscamos es que cada
+          proyecto tenga un destinatario concreto, una entrega real y una
+          explicación pública de lo que se ha hecho. Eso es lo que separa una
+          práctica de un producto.
+        </p>
+      </div>
+
+      <div class="pasos mt-3">
+        <article class="paso" data-reveal>
+          <h3>Un encargo, un cliente</h3>
+          <p>Cada proyecto parte de una necesidad planteada desde fuera del aula: institución, asociación, entidad social o el propio centro.</p>
+        </article>
+        <article class="paso" data-reveal style="--d: 110ms">
+          <h3>Equipo y trabajo real</h3>
+          <p>Análisis, diseño, desarrollo, pruebas y documentación. Con tiempo para equivocarse y aprender.</p>
+        </article>
+        <article class="paso" data-reveal style="--d: 220ms">
+          <h3>Entrega pública</h3>
+          <p>El proyecto se documenta, se presenta y se publica. Si no se puede contar, no está terminado.</p>
+        </article>
+      </div>
+
+      <div class="cifras mt-3" data-reveal>
+        <div class="cifra"><strong data-contador={proyectos.length}>0</strong><span>proyectos publicados</span></div>
+        <div class="cifra"><strong data-contador={destacados.length}>0</strong><span>destacados</span></div>
+        <div class="cifra"><strong data-contador={enDesarrollo.length}>0</strong><span>en desarrollo ahora</span></div>
+        <div class="cifra"><strong>3</strong><span>premios y reconocimientos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Todos los proyectos</p>
+          <h2>Lo que hemos <span class="grad">construido</span></h2>
+        </div>
+        <p class="entradilla">Pulsa en «Ver ficha» para ampliar la información en la web de la Factoría.</p>
+      </div>
+
+      <h2 class="curso-cabecera"><span class="chip chip--ambar">Destacados</span></h2>
+      <ul class="rejilla rejilla--3" style="list-style: none; padding: 0; margin: 0">
+        {
+          destacados.map((proyecto, i) => (
+            <li style={`list-style: none; --d: ${Math.min(i, 5) * 70}ms`} data-reveal>
+              <ProyectoCard proyecto={proyecto} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="curso-cabecera mt-3"><span class="chip chip--cian">En desarrollo</span> El taller este curso</h2>
+      <ul class="rejilla rejilla--3" style="list-style: none; padding: 0; margin: 0">
+        {
+          enDesarrollo.map((proyecto, i) => (
+            <li style={`list-style: none; --d: ${Math.min(i, 5) * 70}ms`} data-reveal>
+              <ProyectoCard proyecto={proyecto} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <p class="antetitulo">Amplía información</p>
+        <h2>La web de la Factoría</h2>
+        <p class="entradilla">
+          Cada proyecto tiene allí su ficha completa: textos, fotos, vídeos y
+          enlaces a noticias. Merece la pena pasar.
+        </p>
+        <p>
+          <a class="btn btn--ambar" href={factoriaUrl} target="_blank" rel="noopener">javiflozano.github.io/factoria-de-proyectos ↗</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

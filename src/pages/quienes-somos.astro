@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profesorado } from '../data/profesorado';
+import { ruta } from '../lib/rutas';
+
+const iniciales = (nombre: string) =>
+  nombre
+    .split(/\s+/)
+    .map((parte) => parte[0]?.toUpperCase() ?? '')
+    .join('');
+---
+
+<BaseLayout
+  title="Quiénes somos"
+  description="El Departamento de Informática del IES San Alberto Magno de Sabiñánigo: profesorado, módulos que imparte y cómo trabajamos."
+>
+  <section class="ciclo-hero">
+    <div class="contenedor">
+      <p class="antetitulo">Quiénes somos</p>
+      <h1>El equipo que te va a<span class="grad"> acompañar</span></h1>
+      <p class="entradilla">
+        Somos el Departamento de Informática del IES San Alberto Magno, un centro
+        público de Sabiñánigo (Huesca). Impartimos los ciclos de Formación
+        Profesional de la familia de Informática y Comunicaciones desde el curso
+        2016-17.
+      </p>
+      <div class="acciones mt-2">
+        <a class="btn btn--ambar" href={ruta('/ciclos/')}>Ver los ciclos</a>
+        <a class="btn btn--fantasma" href={ruta('/contacto/')}>Contacta con nosotros</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="estrecha">
+    <div class="contenedor">
+      <div class="lectura" data-reveal>
+        <p class="antetitulo">Cómo trabajamos</p>
+        <h2>Aprender programando cosas<span class="grad"> que sirven</span></h2>
+        <p>
+          Sabiñánigo es una villa industrial del Alto Gállego, entre Huesca y el
+          Pirineo. Esa cultura de taller —de hacer cosas que funcionan— sigue muy
+          viva en nuestras aulas. La Formación Profesional que impartimos tiene
+          una regla: lo que se aprende se usa.
+        </p>
+        <ul class="lista-check">
+          <li>
+            <strong>Prácticas reales en el propio centro:</strong> montamos los
+            equipos de las aulas, el cableado de la biblioteca y la red del
+            taller. Lo que aprendes, lo aplicas en el instituto.
+          </li>
+          <li>
+            <strong>Un encargo, un cliente.</strong> Cada proyecto de la Factoría
+            parte de una necesidad real: una entidad social, un ayuntamiento, una
+            asociación o el propio centro.
+          </li>
+          <li>
+            <strong>Trabajo por equipos con roles</strong> como en una empresa:
+            análisis, desarrollo, pruebas y presentación pública al final.
+          </li>
+          <li>
+            <strong>Colaboración entre ciclos:</strong> el Grado Medio y el Grado
+            Superior comparten taller y proyectos.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">El equipo</p>
+          <h2>Profesorado del departamento</h2>
+        </div>
+        <p class="entradilla">
+          Estos son los nombres, los ciclos y los módulos que impartimos este
+          curso.
+        </p>
+      </div>
+
+      <ul class="equipo-grid" style="list-style: none; padding: 0; margin: 0">
+        {
+          profesorado.map((docente, i) => (
+            <li style={`list-style: none; --d: ${Math.min(i, 5) * 80}ms`} data-reveal>
+              <article class="persona">
+                <span class="persona__avatar" aria-hidden="true">
+                  {iniciales(docente.nombre)}
+                </span>
+                <h3 class="persona__nombre">{docente.nombre}</h3>
+                <p class="persona__rol">{docente.rol}</p>
+                <p class="persona__bio">{docente.bio}</p>
+                <ul class="persona__modulos" aria-label="Módulos que imparte">
+                  {docente.modulos.map((modulo) => <li>{modulo}</li>)}
+                </ul>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="entradilla mt-3" data-reveal>
+        El departamento también imparte <strong>Digitalización</strong> en 4º de
+        ESO e <strong>Informática</strong> en 1º de Bachillerato, a través de
+        docentes del propio departamento.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 0">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <p class="antetitulo">Dónde estamos</p>
+        <h2>IES San Alberto Magno</h2>
+        <p class="entradilla">
+          Paseo La Corona, 2 · 22600 Sabiñánigo (Huesca)<br />
+          Teléfono: <a href="tel:+34974480179">974 480 179</a> ·
+          <a href="mailto:informatica@iessanalberto.com">informatica@iessanalberto.com</a>
+        </p>
+        <p>
+          <a class="btn btn--fantasma" href="https://www.google.com/maps/search/?api=1&query=IES+San+Alberto+Magno+Paseo+La+Corona+2+Sabi%C3%B1%C3%A1nigo" target="_blank" rel="noopener">
+            Cómo llegar ↗
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

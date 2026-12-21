@@ -1,0 +1,51 @@
+---
+interface Props {
+  id: string;
+  titulo: string;
+  descripcion?: string;
+}
+
+const { id, titulo, descripcion } = Astro.props;
+const hayDescripcion = Boolean(descripcion);
+---
+
+<li class="video">
+  <div class="video__contenedor" data-video={id}>
+    <button type="button" class="video__boton" aria-label={`Reproducir el vídeo: ${titulo}`}>
+      <img
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        alt=""
+        width="480"
+        height="360"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="video__play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+    </button>
+  </div>
+  <p class="video__titulo">{titulo}</p>
+  {hayDescripcion && <p class="video__titulo" style="opacity: .75; margin-top: -.3rem">{descripcion}</p>}
+</li>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((contenedor) => {
+    const boton = contenedor.querySelector<HTMLButtonElement>('.video__boton');
+    const id = contenedor.dataset.video;
+    if (!boton || !id) return;
+    boton.addEventListener('click', () => {
+      const titulo = contenedor.parentElement?.querySelector('.video__titulo')?.textContent ?? 'Vídeo';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = titulo;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      contenedor.replaceChildren(iframe);
+    });
+  });
+</script>

@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { dam, dam1, dam2 } from '../../data/modulos';
+import { ruta } from '../../lib/rutas';
+
+---
+
+<BaseLayout
+  title="DAM · Grado Superior"
+  description="Ciclo de Grado Superior de Desarrollo de Aplicaciones Multiplataforma en el IES San Alberto Magno: programación en Java, bases de datos, aplicaciones móviles con Kotlin y Jetpack Compose, interfaces, servicios y proyectos reales."
+>
+  <section class="ciclo-hero ciclo-hero--dam">
+    <div class="contenedor">
+      <p class="antetitulo antetitulo--cyan">Grado Superior · IFC302</p>
+      <h1>Desarrollo de Aplicaciones <span class="grad">Multiplataforma</span></h1>
+      <p class="entradilla">
+        El siguiente nivel. Aprende a programar aplicaciones de móvil, de
+        escritorio y web, a guardar sus datos y a diseñar interfaces que la gente
+        quiera usar. El ciclo que convierte la curiosidad en profesión.
+      </p>
+      <div class="ciclo-hero__datos">
+        <span class="chip chip--cian">2 cursos</span>
+        <span class="chip">2.000 h totales</span>
+        <span class="chip chip--ambar">500 h de FEOE incluidas</span>
+        <span class="chip">Título de Técnico Superior</span>
+      </div>
+      <div class="acciones mt-2">
+        <a class="btn btn--cian" href="#modulos">Ver los módulos</a>
+        <a class="btn btn--fantasma" href={ruta('/como-acceder/')}>Cómo acceder</a>
+      </div>
+      <div class="indice-anclas">
+        <a href="#porque">¿Por qué DAM?</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#feoe">FEOE</a>
+        <a href="#salidas">Salidas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="estrecha" id="porque">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo antetitulo--cyan">¿Por qué estudiar DAM?</p>
+          <h2>Convierte ideas en <span class="grad">aplicaciones</span></h2>
+        </div>
+      </div>
+
+      <div class="rejilla rejilla--2">
+        <article class="card" data-reveal data-tilt>
+          <h3>Creas cosas que se usan</h3>
+          <p>
+            Una app que ayuda a personas mayores, un juego educativo, una
+            herramienta para una asociación. En DAM programas productos reales
+            para gente real.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 100ms" data-tilt>
+          <h3>Sales sabiendo programar de verdad</h3>
+          <p>
+            Programación, bases de datos, entornos de desarrollo, interfaces,
+            móviles, servicios… Un recorrido completo por el desarrollo de
+            software.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 200ms" data-tilt>
+          <h3>Con la IA como aliada</h3>
+          <p>
+            Aprende a usar asistentes de código, a automatizar tareas y a
+            entender la inteligencia artificial aplicada al desarrollo.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 300ms" data-tilt>
+          <h3>Salidas y continuidad</h3>
+          <p>
+            Desarrollador/a, programador/a, analista, consultor/a. Y desde DAM
+            puedes ir a la universidad o a un máster de FP: ciberseguridad, IA y
+            Big Data, videojuegos…
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="modulos" style="padding-top: 1.5rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo antetitulo--cyan">Plan de estudios</p>
+          <h2>Los módulos de <span class="grad">DAM</span></h2>
+        </div>
+        <p class="entradilla">
+          {dam.length} módulos · 2.000 h totales, con 500 h de FEOE en empresa incluidas.
+        </p>
+      </div>
+
+      <h2 class="curso-cabecera" data-reveal>
+        <span class="chip chip--cian">1.º curso</span> Los cimientos: sistemas, datos y mucha programación
+      </h2>
+      <div class="modulos-lista">
+        {
+          dam1.map((m, i) => (
+            <article class="modulo" style={`--d: ${Math.min(i, 5) * 60}ms`} data-reveal>
+              <div class="modulo__cabecera">
+                <span class="modulo__codigo">{m.codigo}</span>
+                <span class="chip modulo__horas">{m.horas} h</span>
+                {m.etiqueta && <span class="chip chip--cian">{m.etiqueta}</span>}
+              </div>
+              <h3>{m.nombre}</h3>
+              <p>{m.descripcion}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <h2 class="curso-cabecera" data-reveal>
+        <span class="chip chip--ambar">2.º curso</span> Aplicaciones, interfaces y proyecto final
+      </h2>
+      <div class="modulos-lista">
+        {
+          dam2.map((m, i) => (
+            <article class="modulo" style={`--d: ${Math.min(i, 5) * 60}ms`} data-reveal>
+              <div class="modulo__cabecera">
+                <span class="modulo__codigo">{m.codigo}</span>
+                <span class="chip modulo__horas">{m.horas} h</span>
+                {m.etiqueta && <span class="chip chip--cian">{m.etiqueta}</span>}
+              </div>
+              <h3>{m.nombre}</h3>
+              <p>{m.descripcion}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="aviso mt-3">
+        <span>
+          <strong>Horas:</strong> las del currículo de Aragón (Orden ECD/843/2024,
+          BOA 31/07/2024). El ciclo tiene 2.000 h en total, que ya incluyen las
+          500 h de FEOE en empresa.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo antetitulo--cyan">Proyectos</p>
+          <h2>Lo que ya han hecho otros <span class="grad">antes que tú</span></h2>
+        </div>
+        <a class="btn btn--fantasma" href={ruta('/factoria/')}>Factoría de Proyectos</a>
+      </div>
+
+      <div class="rejilla rejilla--3">
+        <article class="card" data-reveal>
+          <h3>App VioGen</h3>
+          <p>App móvil para localizar los Puntos Violeta. Premio Menina 2025 en Huesca.</p>
+        </article>
+        <article class="card" data-reveal style="--d: 100ms">
+          <h3>English Verbs</h3>
+          <p>Juego de vocabulario en inglés para la clase, en Android y en el navegador.</p>
+        </article>
+        <article class="card" data-reveal style="--d: 200ms">
+          <h3>Iglesias del Serrablo</h3>
+          <p>Una app de patrimonio con juego incluido. En desarrollo este curso.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="feoe" style="padding-block: 1.5rem">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <p class="antetitulo antetitulo--cyan">FEOE</p>
+        <h2>500 horas en una empresa <span class="grad">de verdad</span></h2>
+        <p class="entradilla">
+          La Formación en Empresa u Organismo Equiparado (FEOE) forma parte del
+          ciclo: son 500 horas incluidas dentro de las 2.000 h totales (el 25 %).
+          Trabajarás en un equipo real, con un tutor del centro y un tutor de la
+          empresa.
+        </p>
+        <div class="cifras">
+          <div class="cifra"><strong data-contador="500" data-sufijo=" h">0</strong><span>de FEOE en empresa, incluidas en las 2.000 h</span></div>
+          <div class="cifra"><strong data-contador="25" data-sufijo=" %">0</strong><span>del total de la formación</span></div>
+          <div class="cifra"><strong>2</strong><span>tutores: centro y empresa</span></div>
+        </div>
+        <p style="margin-top: 1.5rem">
+          <a class="btn btn--fantasma" href={ruta('/salidas/')}>Ver empresas colaboradoras →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="salidas" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo antetitulo--cyan">Después del ciclo</p>
+          <h2>Salidas profesionales de <span class="grad">DAM</span></h2>
+        </div>
+        <a class="btn btn--fantasma" href={ruta('/salidas/')}>Ver todas las salidas</a>
+      </div>
+      <ul class="rejilla rejilla--2" style="list-style: none; padding: 0">
+        <li class="card" data-reveal><h3>Desarrollador/a de aplicaciones</h3><p>Programador/a de aplicaciones para móvil, escritorio y web.</p></li>
+        <li class="card" data-reveal style="--d: 80ms"><h3>Analista-programador/a</h3><p>Programación orientada a objetos, bases de datos y servicios.</p></li>
+        <li class="card" data-reveal style="--d: 160ms"><h3>Desarrollador/a de apps móviles</h3><p>Android con Kotlin y Jetpack Compose; interfaces y multimedia.</p></li>
+        <li class="card" data-reveal style="--d: 240ms"><h3>Consultor/a y técnico/a</h3><p>Despliegue, integración de sistemas y consultoría tecnológica.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1.5rem">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <h2>¿Te apuntas al <span class="grad">siguiente nivel</span>?</h2>
+        <p class="entradilla">
+          Con Bachillerato o un Técnico de Grado Medio puedes acceder directamente.
+          Si no, también hay pruebas de acceso.
+        </p>
+        <p class="acciones">
+          <a class="btn btn--cian" href={ruta('/como-acceder/')}>Cómo acceder</a>
+          <a class="btn btn--fantasma" href={`mailto:informatica@iessanalberto.com?subject=${encodeURIComponent('Información sobre el ciclo DAM')}`}>Preguntar por DAM</a>
+          <a class="btn btn--gris" href={ruta('/ciclos/smr/')}>Ver el Grado Medio de SMR</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,241 @@
+---
+import '../styles/fuentes.css';
+import '../styles/global.css';
+import { ruta } from '../lib/rutas';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const { title, description, image = '/images/fondo-codigo.jpg' } = Astro.props;
+
+const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const baseLimpia = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
+
+function esActiva(href: string): boolean {
+  const relativa = rutaActual.startsWith(baseLimpia)
+    ? rutaActual.slice(baseLimpia.length) || '/'
+    : rutaActual;
+  const destino = href.replace(/\/+$/, '') || '/';
+  if (destino === '/ciclos') return relativa.startsWith('/ciclos');
+  return relativa === destino || relativa.startsWith(`${destino}/`);
+}
+
+const tituloCompleto =
+  rutaActual === '/' || rutaActual === baseLimpia
+    ? title
+    : `${title} · Informática IES San Alberto Magno`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    {/* Vista previa: pedir a los buscadores que no la indexen. Quitar cuando se publique la versión definitiva. */}
+    <meta name="robots" content="noindex" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07070a" />
+    <link rel="icon" type="image/png" href={ruta('/images/logo-departamento-64.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Informática · IES San Alberto Magno" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ruta(image), Astro.site ?? 'http://localhost').href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <noscript>
+      <style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <div class="progreso-lectura" id="progreso-lectura"></div>
+
+    <header class="cabecera">
+      <div class="contenedor cabecera__barra">
+        <a class="marca" href={ruta('/')}>
+          <img
+            class="marca__logo"
+            src={ruta('/images/logo-departamento.jpg')}
+            alt=""
+            width="40"
+            height="40"
+          />
+          <span class="marca__texto">
+            <span class="marca__titulo">INFORMÁTICA</span>
+            <span class="marca__sub">IES San Alberto Magno · Sabiñánigo</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-boton"
+          id="menu-boton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-principal"
+          aria-label="Abrir menú"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="nav-principal" aria-label="Navegación principal">
+          <ul>
+            <li><a href={ruta('/')} aria-current={esActiva('/') ? 'page' : undefined}>Inicio</a></li>
+            <li><a href={ruta('/quienes-somos/')} aria-current={esActiva('/quienes-somos') ? 'page' : undefined}>Quiénes somos</a></li>
+            <li class="desplegable">
+              <a href={ruta('/ciclos/')} aria-current={esActiva('/ciclos') ? 'page' : undefined}>Ciclos</a>
+              <div class="desplegable__lista">
+                <a href={ruta('/ciclos/smr/')}>Grado Medio · SMR<small>Sistemas Microinformáticos y Redes</small></a>
+                <a href={ruta('/ciclos/dam/')}>Grado Superior · DAM<small>Desarrollo de Aplicaciones Multiplataforma</small></a>
+              </div>
+            </li>
+            <li><a href={ruta('/factoria/')} aria-current={esActiva('/factoria') ? 'page' : undefined}>Factoría</a></li>
+            <li><a href={ruta('/salidas/')} aria-current={esActiva('/salidas') ? 'page' : undefined}>Salidas y empresas</a></li>
+            <li><a href={ruta('/como-acceder/')} aria-current={esActiva('/como-acceder') ? 'page' : undefined}>Cómo acceder</a></li>
+            <li><a href={ruta('/contacto/')} aria-current={esActiva('/contacto') ? 'page' : undefined}>Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <div class="pie__rejilla">
+          <div>
+            <p class="pie__marca">
+              <img src={ruta('/images/logo-departamento.jpg')} alt="" width="38" height="38" />
+              Departamento de Informática
+            </p>
+            <p>
+              Ciclos de Formación Profesional de Informática del IES San Alberto
+              Magno de Sabiñánigo (Huesca): Grado Medio de Sistemas
+              Microinformáticos y Redes y Grado Superior de Desarrollo de
+              Aplicaciones Multiplataforma.
+            </p>
+          </div>
+
+          <div>
+            <h2>Secciones</h2>
+            <ul>
+              <li><a href={ruta('/quienes-somos/')}>Quiénes somos</a></li>
+              <li><a href={ruta('/ciclos/smr/')}>Grado Medio · SMR</a></li>
+              <li><a href={ruta('/ciclos/dam/')}>Grado Superior · DAM</a></li>
+              <li><a href={ruta('/factoria/')}>Factoría de Proyectos</a></li>
+              <li><a href={ruta('/salidas/')}>Salidas y empresas</a></li>
+              <li><a href={ruta('/como-acceder/')}>Cómo acceder</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Contacto</h2>
+            <ul>
+              <li><a href="mailto:informatica@iessanalberto.com">informatica@iessanalberto.com</a></li>
+              <li><a href="tel:+34974480179">974 480 179</a></li>
+              <li>Paseo La Corona, 2<br />22600 Sabiñánigo (Huesca)</li>
+              <li><a href="https://www.iessanalberto.com/" target="_blank" rel="noopener">Web del instituto ↗</a></li>
+              <li><a href="https://javiflozano.github.io/factoria-de-proyectos/" target="_blank" rel="noopener">Web de la Factoría ↗</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pie__legal">
+          <span>© {new Date().getFullYear()} Departamento de Informática · IES San Alberto Magno</span>
+          <span>Hecho con Astro. Maquetación de ejemplo pendiente de revisión.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Barra de progreso de lectura
+      const barra = document.getElementById('progreso-lectura');
+      const pintarProgreso = () => {
+        if (!barra) return;
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        const avance = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+        barra.style.width = `${avance}%`;
+      };
+      window.addEventListener('scroll', pintarProgreso, { passive: true });
+      window.addEventListener('resize', pintarProgreso);
+      pintarProgreso();
+
+      // Menú móvil
+      const boton = document.getElementById('menu-boton');
+      const nav = document.getElementById('nav-principal');
+      boton?.addEventListener('click', () => {
+        if (!nav) return;
+        const abierto = nav.classList.toggle('abierta');
+        boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+      });
+
+      // Revelar al hacer scroll
+      const observador = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add('visible');
+              observador.unobserve(entrada.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => observador.observe(el));
+
+      // Contadores: <strong data-contador="2500" data-sufijo=" h">0</strong>
+      const contadores = document.querySelectorAll('[data-contador]');
+      const observadorCifras = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((entrada) => {
+            if (!entrada.isIntersecting) return;
+            const el = entrada.target;
+            const objetivo = Number(el.getAttribute('data-contador'));
+            const sufijo = el.getAttribute('data-sufijo') ?? '';
+            const prefijo = el.getAttribute('data-prefijo') ?? '';
+            const duracion = 1100;
+            const inicio = performance.now();
+            const paso = (ahora) => {
+              const t = Math.min(1, (ahora - inicio) / duracion);
+              const suave = 1 - Math.pow(1 - t, 3);
+              el.textContent = `${prefijo}${Math.round(objetivo * suave)}${sufijo}`;
+              if (t < 1) requestAnimationFrame(paso);
+            };
+            requestAnimationFrame(paso);
+            observadorCifras.unobserve(el);
+          });
+        },
+        { threshold: 0.4 }
+      );
+      contadores.forEach((el) => observadorCifras.observe(el));
+
+      // Efecto de inclinación suave en tarjetas marcadas con data-tilt
+      const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducido) {
+        document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            el.style.setProperty('--ry', `${x * 7}deg`);
+            el.style.setProperty('--rx', `${-y * 7}deg`);
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.setProperty('--rx', '0deg');
+            el.style.setProperty('--ry', '0deg');
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+
+

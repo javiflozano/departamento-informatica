@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VideoLite from '../../components/VideoLite.astro';
+import { smr, smr1, smr2 } from '../../data/modulos';
+import { ruta } from '../../lib/rutas';
+
+---
+
+<BaseLayout
+  title="SMR · Grado Medio"
+  description="Ciclo de Grado Medio de Sistemas Microinformáticos y Redes en el IES San Alberto Magno: montaje y mantenimiento de equipos, sistemas operativos, redes, seguridad informática, servicios en red y aplicaciones web."
+>
+  <section class="ciclo-hero">
+    <div class="contenedor">
+      <p class="antetitulo">Grado Medio · IFC201</p>
+      <h1>Sistemas Microinformáticos y <span class="grad">Redes</span></h1>
+      <p class="entradilla">
+        El oficio de la informática de principio a fin: montas y reparas equipos,
+        instalas sistemas, cableas y administras redes, levantas servidores y
+        creas tus primeras páginas web.
+      </p>
+      <div class="ciclo-hero__datos">
+        <span class="chip chip--ambar">2 cursos</span>
+        <span class="chip">2.000 h totales</span>
+        <span class="chip chip--cian">500 h de FEOE incluidas</span>
+        <span class="chip">Título de Técnico</span>
+      </div>
+      <div class="indice-anclas">
+        <a href="#modulos">Módulos</a>
+        <a href="#practicas">Prácticas reales</a>
+        <a href="#feoe">FEOE</a>
+        <a href="#salidas">Salidas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="estrecha">
+    <div class="contenedor">
+      <div class="rejilla rejilla--3">
+        <article class="card" data-reveal>
+          <h3>Lo que sabrás hacer</h3>
+          <p>
+            Montar equipos, instalar y configurar sistemas operativos, montar
+            redes locales, administrar servidores, proteger los sistemas y
+            atender al usuario.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 90ms">
+          <h3>Para quién es</h3>
+          <p>
+            Si vienes de la ESO o de FP Básica y te gusta trastear ordenadores,
+            redes, servidores o montar en casa tu propio equipo.
+          </p>
+        </article>
+        <article class="card" data-reveal style="--d: 180ms">
+          <h3>Salidas</h3>
+          <p>
+            Técnico de soporte, reparador, operador de redes, instalador de
+            sistemas. Y también puedes continuar hacia el Grado Superior de DAM.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="modulos" style="padding-top: 1.5rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Plan de estudios</p>
+          <h2>Los módulos del <span class="grad">Grado Medio</span></h2>
+        </div>
+        <p class="entradilla">
+          {smr.length} módulos · 2.000 h totales, con 500 h de FEOE en empresa incluidas.
+        </p>
+      </div>
+
+      <h2 class="curso-cabecera" data-reveal>
+        <span class="chip chip--ambar">1.º curso</span> Primeros pasos
+      </h2>
+      <div class="modulos-lista">
+        {
+          smr1.map((m, i) => (
+            <article class="modulo" style={`--d: ${Math.min(i, 5) * 60}ms`} data-reveal>
+              <div class="modulo__cabecera">
+                <span class="modulo__codigo">{m.codigo}</span>
+                <span class="chip modulo__horas">{m.horas} h</span>
+                {m.etiqueta && <span class="chip chip--cian">{m.etiqueta}</span>}
+              </div>
+              <h3>{m.nombre}</h3>
+              <p>{m.descripcion}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <h2 class="curso-cabecera" data-reveal>
+        <span class="chip chip--cian">2.º curso</span> El salto a los sistemas y las redes de verdad
+      </h2>
+      <div class="modulos-lista">
+        {
+          smr2.map((m, i) => (
+            <article class="modulo" style={`--d: ${Math.min(i, 5) * 60}ms`} data-reveal>
+              <div class="modulo__cabecera">
+                <span class="modulo__codigo">{m.codigo}</span>
+                <span class="chip modulo__horas">{m.horas} h</span>
+                {m.etiqueta && <span class="chip chip--cian">{m.etiqueta}</span>}
+              </div>
+              <h3>{m.nombre}</h3>
+              <p>{m.descripcion}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="aviso mt-3">
+        <span>
+          <strong>Horas:</strong> las del currículo de Aragón (Orden ECD/843/2024,
+          BOA 31/07/2024). El ciclo tiene 2.000 h en total, que ya incluyen las
+          500 h de FEOE en empresa.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" id="practicas" style="padding-top: 2rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Prácticas reales</p>
+          <h2>Lo que aprendes lo <span class="grad">aplicas aquí</span></h2>
+        </div>
+      </div>
+      <div class="lectura" data-reveal>
+        <p class="entradilla">
+          No hay un simulador: hay aulas, talleres y biblioteca. El alumnado de
+          SMR monta y mantiene los equipos e instalaciones del centro, y luego
+          sale a empresa a ponerse a prueba.
+        </p>
+        <ul class="lista-check">
+          <li><strong>Cableas la red del aula o de la biblioteca:</strong> tendido de cable, rosetas, panel de parcheo, switch y configuración.</li>
+          <li><strong>Montas y preparas los equipos de las aulas:</strong> desde el montaje físico hasta la instalación del sistema operativo.</li>
+          <li><strong>Instalas y mantienes un aula de informática completa.</strong></li>
+          <li><strong>Reparas y pones a punto los equipos del instituto.</strong></li>
+        </ul>
+      </div>
+
+      <ul class="videos__rejilla" style="margin: 0; padding: 0; list-style: none" data-reveal>
+        <VideoLite id="ROF5yxHNzWw" titulo="Nuevo ciclo de SMR · IES San Alberto Magno" />
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="feoe" style="padding-block: 2.5rem">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <p class="antetitulo">Formación en Empresa u Organismo Equiparado</p>
+        <h2>500 horas en una empresa <span class="grad">de verdad</span></h2>
+        <p class="entradilla">
+          La FEOE es el puente entre el aula y el trabajo: vives en primera
+          persona el día a día de una empresa o entidad, acompañado por un tutor
+          del centro y un tutor de la empresa. Sus 500 horas están incluidas en
+          las 2.000 h del ciclo.
+        </p>
+        <div class="cifras">
+          <div class="cifra"><strong data-contador="500" data-sufijo=" h">0</strong><span>de FEOE en empresa, incluidas en las 2.000 h</span></div>
+          <div class="cifra"><strong data-contador="25" data-sufijo=" %">0</strong><span>del total de la formación</span></div>
+          <div class="cifra"><strong>2</strong><span>tutores: centro y empresa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="salidas" style="padding-top: 1rem">
+    <div class="contenedor">
+      <div class="encabezado-seccion" data-reveal>
+        <div>
+          <p class="antetitulo">Después del ciclo</p>
+          <h2>Salidas profesionales de <span class="grad">SMR</span></h2>
+        </div>
+        <a class="btn btn--fantasma" href={ruta('/salidas/')}>Ver todas las salidas</a>
+      </div>
+      <ul class="rejilla rejilla--2" style="list-style: none; padding: 0">
+        <li class="card" data-reveal><h3>Técnico/a de sistemas microinformáticos</h3><p>Instalación, configuración, mantenimiento y soporte de equipos y periféricos.</p></li>
+        <li class="card" data-reveal style="--d: 80ms"><h3>Operador/a de redes y servicios</h3><p>Cableado, redes locales, servidores y servicios en red.</p></li>
+        <li class="card" data-reveal style="--d: 160ms"><h3>Soporte al usuario</h3><p>Help desk, mantenimiento de sistemas y atención a usuarios.</p></li>
+        <li class="card" data-reveal style="--d: 240ms"><h3>Seguir estudiando</h3><p>Salto directo a DAM u otros Grados Superiores de la familia de Informática.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" style="padding-top: 1.5rem">
+    <div class="contenedor">
+      <div class="card" data-reveal>
+        <h2>¿Te encaja SMR?</h2>
+        <p class="entradilla">Mira cómo acceder y cuándo pedir plaza. Escríbenos sin compromiso.</p>
+        <p class="acciones">
+          <a class="btn btn--ambar" href={ruta('/como-acceder/')}>Cómo acceder</a>
+          <a class="btn btn--fantasma" href={`mailto:informatica@iessanalberto.com?subject=${encodeURIComponent('Información sobre el ciclo SMR')}`}>Preguntar por SMR</a>
+          <a class="btn btn--gris" href={ruta('/ciclos/dam/')}>Ver el Grado Superior de DAM →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

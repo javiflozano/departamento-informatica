@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const correo = 'informatica@iessanalberto.com';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contacta con el Departamento de Informática del IES San Alberto Magno de Sabiñánigo: correo informatica@iessanalberto.com, teléfono y formulario de consulta."
+>
+  <section class="ciclo-hero">
+    <div class="contenedor">
+      <p class="antetitulo">Contacto</p>
+      <h1>¿Hablamos? <span class="grad">Escríbenos</span></h1>
+      <p class="entradilla">
+        Para cualquier duda sobre los ciclos, la matrícula, la Factoría o una
+        colaboración: aquí estamos. Te responde el departamento.
+      </p>
+    </div>
+  </section>
+
+  <section class="estrecha">
+    <div class="contenedor">
+      <ul class="rejilla rejilla--3" style="list-style: none; padding: 0">
+        <li class="card" style="list-style: none">
+          <p class="antetitulo">Correo</p>
+          <h3><a href={`mailto:${correo}`}>{correo}</a></h3>
+          <p>La vía más rápida. Respondemos desde el departamento.</p>
+        </li>
+        <li class="card" style="list-style: none">
+          <p class="antetitulo">Teléfono</p>
+          <h3><a href="tel:+34974480179">974 480 179</a></h3>
+          <p>Teléfono del IES San Alberto Magno.</p>
+        </li>
+        <li class="card" style="list-style: none">
+          <p class="antetitulo">Dirección</p>
+          <h3>Paseo La Corona, 2</h3>
+          <p>22600 Sabiñánigo (Huesca)</p>
+        </li>
+      </ul>
+
+      <div class="card mt-3" data-reveal>
+        <h2>Formulario de consulta</h2>
+        <p class="entradilla">
+          Rellena los campos y al enviar se abrirá tu programa de correo con un
+          mensaje ya preparado para <strong>{correo}</strong>. Esta web no tiene
+          servidor ni base de datos: no guarda ningún dato.
+        </p>
+
+        <form class="formulario" id="formulario-contacto" novalidate>
+          <div class="fila-doble">
+            <div class="campo">
+              <label for="nombre">Tu nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" />
+            </div>
+            <div class="campo">
+              <label for="email">Tu correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" />
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="tema">¿Sobre qué?</label>
+            <select id="tema" name="tema">
+              <option value="Grado Medio · SMR">Grado Medio · SMR</option>
+              <option value="Grado Superior · DAM">Grado Superior · DAM</option>
+              <option value="Admisión y matrícula">Admisión y matrícula</option>
+              <option value="Factoría de Proyectos">Factoría de Proyectos</option>
+              <option value="Colaboración / FEOE">Colaboración / FEOE</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Cuéntanos</label>
+            <textarea id="mensaje" name="mensaje" required maxlength="2000"></textarea>
+          </div>
+
+          <p class="formulario__aviso">
+            Al pulsar el botón no se envía nada desde esta página: se abre tu
+            correo. Si no se abre, escribe directamente a
+            <a href={`mailto:${correo}`}>{correo}</a>.
+          </p>
+
+          <div class="acciones">
+            <button class="btn btn--ambar" type="submit">Preparar el correo</button>
+            <a class="btn btn--fantasma" href={`mailto:${correo}`}>Abrir mi correo</a>
+          </div>
+          <p class="formulario__estado" id="estado-formulario" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="card mt-3" data-reveal>
+        <h2>Cómo llegar</h2>
+        <p>
+          El IES San Alberto Magno está en el centro de Sabiñánigo, en el Paseo
+          La Corona. Puedes abrir la ubicación en
+          <a href="https://www.google.com/maps/search/?api=1&query=IES+San+Alberto+Magno+Paseo+La+Corona+2+Sabi%C3%B1%C3%A1nigo" target="_blank" rel="noopener">Google Maps ↗</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('formulario-contacto') as HTMLFormElement | null;
+    if (form) {
+      const estado = document.getElementById('estado-formulario');
+      form.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        const datos = new FormData(form);
+        const nombre = String(datos.get('nombre') ?? '').trim();
+        const email = String(datos.get('email') ?? '').trim();
+        const tema = String(datos.get('tema') ?? '').trim();
+        const mensaje = String(datos.get('mensaje') ?? '').trim();
+
+        if (!nombre || !email || !mensaje) {
+          if (estado) {
+            estado.style.color = '#fca5a5';
+            estado.textContent = 'Completa tu nombre, tu correo y el mensaje, por favor.';
+          }
+          return;
+        }
+
+        const asunto = `Consulta desde la web · ${tema}`;
+        const cuerpo = [
+          `Hola:`,
+          ``,
+          `Me pongo en contacto con el Departamento de Informática.`,
+          ``,
+          `Tema: ${tema}`,
+          ``,
+          `${mensaje}`,
+          ``,
+          `— ${nombre}`,
+          `Correo: ${email}`,
+        ].join('\n');
+
+        const enlace = `mailto:informatica@iessanalberto.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+        window.location.href = enlace;
+        if (estado) {
+          estado.style.color = 'var(--green)';
+          estado.textContent =
+            'Listo: se está abriendo tu programa de correo con el mensaje preparado. Revísalo y pulsa «Enviar».';
+        }
+      });
+    }
+  </script>
+</BaseLayout>
