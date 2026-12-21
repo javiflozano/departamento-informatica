@@ -72,8 +72,10 @@ Todo el contenido está en `src/data/` y en los textos de `src/pages/`:
 - **Módulos y horas**: Orden ECD/843/2024, de 25 de julio (BOA 31/07/2024),
   anexo XXIX (SMR, IFC201) y anexo XLV (DAM, IFC302). Cada módulo es de 1.º o
   2.º según la columna de la tabla oficial. Horas totales de cada ciclo: 2.000 h.
-- **FEOE**: 25 % de la duración total (500 h) y dos periodos entre marzo y mayo
-  (Resolución de 24/11/2025, BOA 09/12/2025; RD 659/2023).
+- **FEOE**: 500 h de Formación en Empresa u Organismo Equiparado, el 25 % de
+  la duración total, **incluidas dentro de las 2.000 h del ciclo** (corrección
+  del docente, 21/12/2026). La resolución de 24/11/2025 (BOA 09/12/2025; RD
+  659/2023) fija esa duración y su reparto.
 - **Acceso**: trámite de escolarización de FP del Gobierno de Aragón
   (`aragon.es`, curso 2026-2027): Grad. ESO / Técnico Básico en GM; Bachiller /
   Técnico / Técnico Superior / Grado universitario en GS, y pruebas de acceso.
@@ -84,13 +86,31 @@ Todo el contenido está en `src/data/` y en los textos de `src/pages/`:
   y el reproductor `youtube-nocookie.com` solo se carga al pulsar.
 - **Logos**: descargados de las webs oficiales de cada empresa para la página de
   salidas. GFT se muestra como monograma (no se localizó su logotipo en uso).
-- **Logo de la Factoría**: se usa la versión cuadrada nueva que dejó el docente
-  (`FP - Factoria de proyectos.jpg` → `public/images/logo-factoria-cuadrado.jpg`).
+- **Logo del departamento**: `logo departamento v0.jpeg` (archivo aportado por
+  el docente) → recortado a `public/images/logo-departamento.jpg` (256×256) y
+  `logo-departamento-64.png` (favicon). Se usa en la cabecera, el pie y el
+  favicon de toda la web.
 
-## Pendiente antes de publicar
+## Publicación (vista previa)
+
+- Web: <https://javiflozano.github.io/departamento-informatica/>
+- Repositorio: <https://github.com/javiflozano/departamento-informatica> (público)
+- `main`: fuente · `gh-pages`: sitio compilado (lo sirve GitHub Pages, rama
+  `gh-pages`, carpeta raíz).
+- `npm run publicar` compila con `base=/departamento-informatica` y sube la
+  rama `gh-pages`.
+- **GitHub Pages no permite restringir el acceso «solo con el enlace»**: todo
+  repositorio público puede ser visto por cualquiera. Para que la vista previa
+  no aparezca en buscadores, `BaseLayout.astro` lleva
+  `<meta name="robots" content="noindex">`: hay que **quitarlo** cuando se
+  publique la versión definitiva.
+- `public/.nojekyll` es obligatorio: sin él, Jekyll de GitHub Pages ignora la
+  carpeta `_astro` (CSS, JS y fuentes dan 404).
+
+## Pendiente antes de publicar la versión definitiva
 
 - Revisión de textos y de los datos por el docente.
+- Quitar el `noindex` de `BaseLayout.astro`.
 - Fotos reales del taller, alumnado… (requiere consentimiento de imagen; por
   ahora no hay ninguna).
 - Confirmar los logos de GFT y datos de empresas.
-- Decidir nombre de repositorio y publicar en GitHub Pages (aún sin remoto).
