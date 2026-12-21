@@ -57,6 +57,7 @@ execFileSync(process.execPath, ['scripts/run-astro.mjs', 'build'], {
 
 console.log('\n► Recreando la rama de publicación…');
 gitSuave(['worktree', 'remove', '--force', deploy]);
+gitSuave(['worktree', 'prune']);
 await rm(deploy, { recursive: true, force: true });
 gitSuave(['branch', '-D', rama]);
 git(['worktree', 'add', '--force', '--orphan', '-B', rama, deploy]);
@@ -72,6 +73,7 @@ git(['push', '--force', remoto, `${rama}:${rama}`], { cwd: deploy });
 
 console.log('\n► Limpiando…');
 gitSuave(['worktree', 'remove', '--force', deploy]);
+gitSuave(['worktree', 'prune']);
 await rm(deploy, { recursive: true, force: true });
 
 console.log('\nListo. GitHub Pages tarda alrededor de un minuto en refrescar.\n');
